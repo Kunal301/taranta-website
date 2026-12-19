@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Login — Taranta Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">Taranta<span>.</span></a><div class="topbar-actions"><a class="back" href="/">← Back to Website</a><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch theme">☾</button></div></header>
+<main class="login-layout">
+<section class="intro"><div class="eyebrow">TARANTA CONSULTANCY · EMPLOYEE PORTAL</div><h1>Welcome <em>back.</em></h1><p>Your people. Your progress. One place to stay connected and track your workday.</p><div class="rule"></div><p class="tagline">Navigating Talent. Delivering Excellence.</p></section>
+<section class="login-card" aria-labelledby="login-title"><img class="symbol" src="/favicon.png" alt="Taranta symbol"><div class="card-eyebrow">SECURE ACCESS</div><h2 id="login-title">Employee Sign In</h2><p class="sub">Enter your employee credentials to access your dashboard.</p>
+<form id="loginForm"><label for="empId">Employee ID</label><input id="empId" name="empId" type="text" placeholder="e.g. EMP001" autocomplete="username" maxlength="34" required autofocus>
+<label for="password">Password</label><div class="password-wrap"><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" id="showPassword" aria-label="Show password">Show</button></div>
+<div id="error" role="alert" aria-live="polite"></div><button class="login-button" type="submit" id="submitBtn">Sign In <span>→</span></button></form>
+<div class="help">Need access? Contact your Taranta administrator.</div></section>
+</main><footer>© 2026 Taranta Consultancy. All rights reserved.</footer><script src="/js/login.js"></script>
+</body></html>

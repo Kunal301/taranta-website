@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taranta consultancy — Navigating Talent. Delivering Excellence.</title>
+<meta name="description" content="Premium recruitment consultancy connecting top-tier talent with industry leaders in IT, Power & Solar, and Networking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>.nav-login-btn{white-space:nowrap;padding:.55rem 1rem;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:.78rem;text-decoration:none}.nav-login-btn:hover{background:var(--gold);color:#1A1612}@media(max-width:900px){.nav-right>.nav-login-btn{display:none}}</style>
+<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">Taranta<span>.</span></div>
+    <div class="loader-bar"></div>
+  </div>
+</div>
+
+<!-- Scroll Progress -->
+<div id="progress"></div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="showPage('home')">Taranta<span>.</span></a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('about')">About Us</a></li>
+    <li><a onclick="showPage('services')">Services</a></li>
+    <li><a onclick="showPage('contact')">Contact Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+    <a class="btn-primary" onclick="showPage('contact')">Connect With Us</a>
+    <a class="nav-login-btn" href="/login.html">Employee Login</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home'); closeMobile()">Home</a>
+  <a onclick="showPage('about'); closeMobile()">About Us</a>
+  <a onclick="showPage('services'); closeMobile()">Services</a>
+  <a onclick="showPage('contact'); closeMobile()">Contact Us</a>
+  <a class="btn-primary" onclick="showPage('contact'); closeMobile()">Connect With Us</a>
+  <a href="/login.html">Employee Login</a>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <h1>Navigating <em>Talent.</em><br>Delivering Excellence.</h1>
+      <p>We are the active moving force connecting top-tier talent with industry leaders in IT, Power & Solar, and Networking. Experience premium recruitment with a warm, human touch.</p>
+      <div class="hero-actions">
+        <a class="btn-primary btn-lg" onclick="showPage('contact')">Schedule a Consultation</a>
+        <a class="btn-outline" onclick="showPage('services')">Our Services →</a>
+      </div>
+      <div class="hero-note">Setting the industry standard with within 10-days turnaround times for fresher placements and providing staffing.</div>
+    </div>
+    <div class="hero-float" id="heroCanvas">
+      <canvas id="floatCanvas"></canvas>
+    </div>
+  </section>
+
+  <!-- ══ TICKER ══════════════════════════════════ -->
+<div class="ticker">
+  <div class="ticker__track">
+    <!-- Repeated for seamless loop -->
+    <span class="ticker__item">IT & Networking</span>
+    <span class="ticker__item">Power & Solar</span>
+    <span class="ticker__item">Operations</span>
+    <span class="ticker__item">Executive Search</span>
+    <span class="ticker__item">Bulk Hiring</span>
+    <span class="ticker__item">Fresher Placements</span>
+    <span class="ticker__item">Permanent Staffing</span>
+    <span class="ticker__item">IT & Networking</span>
+    <span class="ticker__item">Power & Solar</span>
+    <span class="ticker__item">Operations</span>
+    <span class="ticker__item">Executive Search</span>
+    <span class="ticker__item">Bulk Hiring</span>
+    <span class="ticker__item">Fresher Placements</span>
+    <span class="ticker__item">Permanent Staffing</span>
+
+  </div>
+</div>
+  <!-- Philosophy / The Taranta Difference -->
+  <section class="philosophy">
+    <div class="philosophy-grid">
+      <div class="reveal-left">
+        <div class="section-label">Our Philosophy</div>
+        <h2 class="section-title-1">The Taranta<br><em>Difference</em></h2>
+        <p class="section-body">At Taranta consultancy, we believe recruitment is more than just filling a vacancy — it is about guiding the right soul to the right role. We bring the precision of a global tech firm, delivered with a warm, friendly, and deeply personalized approach.</p>
+        <br><br>
+        <a class="btn-primary" onclick="showPage('about')">Our Story</a>
+      </div>
+      <div class="philosophy-visual reveal-right">
+        <div class="philosophy-card">
+          <div class="gold-line"></div>
+          <div class="card-icon">⚓</div>
+          <h4>The Helmsman Philosophy</h4>
+          <p>Rooted in being the steadfast guide who safely navigates souls across the vast ocean of professional life — toward their ideal roles and perfect teams.</p>
+        </div>
+        <div class="philosophy-card">
+          <div class="gold-line"></div>
+          <div class="card-icon">⚡</div>
+          <h4>Active Force</h4>
+          <p>We don't wait for applications. We are a dynamic, relentless engine driving growth — actively participating in the success stories of our clients and candidates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview -->
+  <section class="services-hero-section">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="reveal" style="text-align:center;margin-bottom:0;">
+        <div class="section-label" style="justify-content:center;">What We Do</div>
+        <h2 class="section-title" style="text-align:center;">Our <em>Expertise</em></h2>
+      </div>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon">🏛️</div>
+        <h3>Permanent Staffing</h3>
+        <p>Building the foundation of your business with dedicated, long-term talent tailored to your company's culture and technical needs.</p>
+        <span class="service-tag">Long-term Growth</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon">👑</div>
+        <h3>Executive Search</h3>
+        <p>Discretely and actively navigating the market to find visionary leaders and high-impact professionals who will drive your business forward.</p>
+        <span class="service-tag">C-Suite & Leadership</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon">⚡</div>
+        <h3>Bulk Hiring & Fresher Placements</h3>
+        <p>High-volume recruitment without compromising on quality. Incredibly fast, high-quality fresher placements delivered within 10 days.</p>
+        <span class="service-tag" style="background:var(--gold);color:#1A1612;border-color:var(--gold);">&lt;10 Days Promise</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;" class="reveal">
+      <a class="btn-outline" onclick="showPage('services')">Explore All Services →</a>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="industries">
+    <div class="industries-inner">
+      <div class="reveal" style="text-align:center;margin-bottom:0;">
+        <div class="section-label" style="justify-content:center;">Sectors</div>
+        <h2 class="section-title" style="text-align:center;">Specialized Sectors,<br><em>Targeted Results</em></h2>
+      </div>
+      <div class="industries-list">
+        <div class="industry-item reveal">
+          <div class="industry-emoji">💻</div>
+          <h4>Information Technology (IT)</h4>
+        </div>
+        <div class="industry-item reveal" style="transition-delay:0.1s">
+          <div class="industry-emoji">☀️</div>
+          <h4>Power & Solar</h4>
+        </div>
+        <div class="industry-item reveal" style="transition-delay:0.2s">
+          <div class="industry-emoji">🎧</div>
+          <h4>Operations</h4>
+        </div>
+        <div class="industry-item reveal" style="transition-delay:0.3s">
+          <div class="industry-emoji">🌐</div>
+          <h4>Networking & Infrastructure</h4>
+        </div>
+        <div class="hero-note">And Many more, this is just a tip of the iceberg</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-strip">
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-val">&lt;10</div>
+        <div class="stat-label">Days Turnaround</div>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s">
+        <div class="stat-val">4+</div>
+        <div class="stat-label">Specialized Sectors</div>
+      </div>
+      <div class="reveal" style="transition-delay:0.2s">
+        <div class="stat-val">100%</div>
+        <div class="stat-label">Human & New AI Approach</div>
+      </div>
+      <div class="reveal" style="transition-delay:0.3s">
+        <div class="stat-val">∞</div>
+        <div class="stat-label">Potential Unlocked</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Home CTA -->
+  <section class="cta-section">
+    <div class="cta-inner reveal">
+      <div class="section-label" style="justify-content:center;">Ready to Begin?</div>
+      <h2>Ready to Find Your<br>Next <em>Great Hire?</em></h2>
+      <p>Let Taranta be the guiding force for your recruitment needs. From freshers to C-suite, we navigate the talent market so you don't have to.</p>
+      <a class="btn-primary btn-lg" onclick="showPage('contact')">Schedule a Consultation</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="nav-logo">Taranta<span>.</span></span>
+          <p>Navigating talent. Delivering excellence. Your guiding force in premium recruitment.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('about')">About Us</a></li>
+            <li><a onclick="showPage('services')">Services</a></li>
+            <li><a onclick="showPage('contact')">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="mailto:info@tarantaconsultancy.com">info@tarantaconsultancy.com</a></li>
+           
+            <li><a>Jaipur, Rajasthan, India</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Taranta consultancy. All rights reserved.</div>
+      
+      </div>
+    </div>
+  </footer>
+
+  
+
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/main.js"></script>
+
+
+<!-- ══════════════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <section class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div>
+      <div class="section-label">Our Story</div>
+      <h1 class="reveal">More Than a Consultancy.<br><em>A Guiding Force.</em></h1>
+      <p class="reveal" style="transition-delay:0.1s">In a fast-paced, ever-changing corporate landscape, finding the right path requires more than just a map. It requires a helmsman. Welcome to Taranta consultancy.</p>
+    </div>
+  </section>
+
+  <!-- Name Meaning -->
+  <section class="name-section">
+    <div style="max-width:1000px;margin:0 auto;">
+      <div class="section-label">Etymology</div>
+      <h2 class="section-title reveal">The Meaning Behind<br><em>'Taranta'</em></h2>
+      <p class="section-body reveal">The identity of Taranta consultancy is built on a profound dual philosophy. Our name is a blend of ancient wisdom and modern momentum, perfectly reflecting our approach to recruitment.</p>
+      <div class="name-grid" style="margin-top:2.5rem;">
+        <div class="name-card reveal">
+          <div class="tag">The Krishna Root</div>
+          <h3>Taraka</h3>
+          <div class="sub">The Ultimate Deliverer</div>
+          <p>In classical philosophy, Taraka is the helmsman — the steadfast guide who safely navigates souls across the vast, unpredictable ocean of life. At Taranta, we are deeply committed to being the trusted navigators who guide candidates toward their ideal roles, and organizations toward their perfect teams.</p>
+        </div>
+        <div class="name-card reveal" style="transition-delay:0.15s">
+          <div class="tag">The Latin Force</div>
+          <h3>-anta</h3>
+          <div class="sub">The Active Participant</div>
+          <p>Derived from Latin and Esperanto, the suffix -anta signifies an active, moving force. We do not believe in passive recruitment. We are a dynamic, relentless engine driving growth, actively participating in the success stories of the IT, Power & Solar, and Networking sectors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual Identity -->
+  <section class="dual-identity">
+    <div class="dual-inner">
+      <div class="section-label reveal" style="justify-content:center;">Who We Are</div>
+      <h2 class="section-title reveal">Global Standards,<br><em>Human Heart</em></h2>
+      <p class="section-body reveal">On the surface, Taranta consultancy operates with the sleek precision, high efficiency, and rapid execution of a premium global tech firm. We understand the intricate technical demands of modern industries and pride ourselves on incredibly fast, reliable turnaround times.</p>
+      <div class="identity-divider reveal"></div>
+      <p class="section-body reveal" style="max-width:100%;">But beneath that premium exterior lies our true secret: a warm, friendly, and deeply human approach. We know that behind every resume is a life, and behind every vacancy is a team waiting to be completed. We don't just match keywords to job descriptions — we align people with purpose.</p>
+    </div>
+  </section>
+
+  <!-- Vision -->
+  <section class="vision-section">
+    <div style="max-width:700px;margin:0 auto;">
+      <div class="section-label reveal" style="justify-content:center;--gold:#D4A855;">Our Vision</div>
+      <h2 class="section-title reveal" style="text-align:center;">To be the ultimate <em style="color:var(--gold)">deliverer</em> of talent.</h2>
+      <p class="section-body reveal" style="text-align:center;">Actively navigating the world's best professionals into the roles where they will shine brightest — all while setting a new standard for warmth and reliability in the recruitment industry.</p>
+      <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+        <a class="btn-primary btn-lg" onclick="showPage('contact')">Connect With Us Today</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="nav-logo">Taranta<span>.</span></span>
+          <p>Navigating talent. Delivering excellence. Your guiding force in premium recruitment.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('about')">About Us</a></li>
+            <li><a onclick="showPage('services')">Services</a></li>
+            <li><a onclick="showPage('contact')">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="mailto:info@tarantaconsultancy.com">info@tarantaconsultancy.com</a></li>
+           
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Taranta consultancy. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SERVICES PAGE
+══════════════════════════════════════════ -->
+<div id="page-services" class="page">
+
+  <section style="padding:6rem clamp(1.5rem,8vw,8rem) 4rem;background:var(--bg);transition:background var(--transition);">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-label">What We Offer</div>
+      <h1 class="section-title reveal">Tailored Talent <br><em class="sol">Solutions.<br></em><em>Delivered Fast.</em></h1>
+      <p class="section-body reveal">At Taranta, we don't just fill seats — we actively navigate the talent market to find the missing piece for your operational puzzle. From high-volume fresher drives to pinpointing your next visionary leader, our services are designed with premium precision and a warm, consultative approach.</p>
+    </div>
+  </section>
+
+  <section class="services-detail">
+    <div style="max-width:1100px;margin:0 auto;padding:0 clamp(1.5rem,4vw,0);">
+
+      <!-- Service 1 -->
+      <div class="service-detail-item featured reveal">
+        <div class="service-detail-text">
+          <div class="feature-promise">⚡ The Taranta Promise: &lt;10 Days</div>
+          <div class="section-label">Signature Service</div>
+          <h2 class="section-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1rem;">Bulk Hiring &<br><em>Fresher Placements</em></h2>
+          <p class="section-body" style="max-width:100%;">We understand that scale requires speed, but it should never come at the expense of quality. By leveraging our active network and streamlined screening processes, we deliver ready-to-train, high-potential freshers for your most demanding projects. Whether scaling up a new support floor or building a junior development team, we are your rapid-response growth partner.</p>
+          <br>
+          <a class="btn-primary" onclick="showPage('contact')">Get Started</a>
+        </div>
+        <div class="service-detail-visual reveal-right">
+          <div class="big-icon" style="opacity:1;font-size:7rem;text-align:center;padding:2rem;">⚡</div>
+          <div style="text-align:center;padding:1rem 2rem;background:var(--gold);border-radius:4px;color:#1A1612;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1;">&lt;10</div>
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;">Days. Every Time.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-detail-item reveal">
+        <div class="service-detail-text">
+          <div class="section-label">Core Placements</div>
+          <h2 class="section-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1rem;">Permanent <em>Staffing</em></h2>
+          <p class="section-body" style="max-width:100%;margin-bottom:1.5rem;">Finding the right permanent fit requires more than matching keywords on a resume. Because our roots run deep in technical product support, engineering, and operations management, we speak the language of your industry. We evaluate real-world technical competency and cultural alignment to ensure long-term success.</p>
+          <div class="focus-areas">
+            <div class="focus-area">
+              <div class="dot"></div>
+              <div><strong>IT & Networking</strong>Sourcing engineers, developers, and infrastructure specialists who keep the digital world running.</div>
+            </div>
+            <div class="focus-area">
+              <div class="dot"></div>
+              <div><strong>Operations</strong>Identifying resilient, customer-centric professionals and operations leaders who drive service excellence.</div>
+            </div>
+            <div class="focus-area">
+              <div class="dot"></div>
+              <div><strong>Power & Solar</strong>Connecting you with the specialized talent driving the future of sustainable energy.</div>
+            </div>
+          </div>
+        </div>
+        <div class="service-detail-visual">
+          <div class="big-icon" style="font-size:8rem;text-align:center;padding:3rem;">🏛️</div>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-detail-item reveal">
+        <div class="service-detail-text">
+          <div class="section-label">Premium Leadership</div>
+          <h2 class="section-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1rem;font-style:italic;font-weight:300;">Executive Search</h2>
+          <p class="section-body" style="max-width:100%;">Leadership shapes the future. Our Executive Search service is a highly discrete, targeted process. Acting as the ultimate helmsman for your organization, we tap into exclusive, global talent pools to find the visionaries, directors, and C-suite executives who will steer your company toward its next milestone.</p>
+          <br>
+        
+        </div>
+        <div class="service-detail-visual">
+          <div class="big-icon" style="font-size:8rem;text-align:center;padding:3rem;">👑</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Methodology -->
+  <section class="methodology">
+    <div class="methodology-inner">
+      <div style="text-align:center;" class="reveal">
+        <div class="section-label" style="justify-content:center;">How We Work</div>
+        <h2 class="section-title" style="text-align:center;">Our Active Participant<br><em>Methodology</em></h2>
+      </div>
+      <div class="steps-flow">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h4>Deep Discovery</h4>
+          <p>We start with a warm, open consultation to understand your exact technical needs and company culture — laying the foundation for a perfect match.</p>
+        </div>
+        <div class="step reveal" style="transition-delay:0.15s">
+          <div class="step-num">2</div>
+          <h4>Active Navigation</h4>
+          <p>We don't wait for applications. We actively hunt, screen, and engage top passive and active candidates from our curated networks.</p>
+        </div>
+        <div class="step reveal" style="transition-delay:0.3s">
+          <div class="step-num">3</div>
+          <h4>The Ultimate Delivery</h4>
+          <p>We present a curated shortlist, guiding both client and candidate smoothly through the interview and onboarding process to ensure long-term success.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services CTA -->
+  <section class="cta-section">
+    <div class="cta-inner reveal">
+      <div class="section-label" style="justify-content:center;">Start Today</div>
+      <h2>Ready to Build Your<br><em>Dream Team?</em></h2>
+      <p>Whether you need 50 freshers by next week or a new IT Director, Taranta is ready to guide the way.</p>
+      <a class="btn-primary btn-lg" onclick="showPage('contact')">Schedule a Consultation</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="nav-logo">Taranta<span>.</span></span>
+          <p>Navigating talent. Delivering excellence. Your guiding force in premium recruitment.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('about')">About Us</a></li>
+            <li><a onclick="showPage('services')">Services</a></li>
+            <li><a onclick="showPage('contact')">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="mailto:info@tarantaconsultancy.com">info@tarantaconsultancy.com</a></li>
+           
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Taranta consultancy. All rights reserved.</div>
+      
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <section class="contact-hero">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label">Reach Out</div>
+        <h2 class="reveal">Let's Navigate Your<br><em>Future, Together.</em></h2>
+        <p class="reveal">Whether you are an industry leader looking to scale your team rapidly, or a professional searching for the right operational role, Taranta consultancy is here to guide you. Reach out today and experience recruitment with a warm, human touch and global tech precision.</p>
+
+        <div class="contact-item reveal">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <div class="label">Global Headquarters</div>
+            <p>Jaipur, Rajasthan, India<br><small style="color:var(--text3)">Serving IT, Power & Solar, and Networking sectors nationwide and beyond</small></p>
+          </div>
+        </div>
+       
+        <div class="contact-item reveal" style="transition-delay:0.2s">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-item-text">
+            <div class="label">Email Us</div>
+            <a href="mailto:info@tarantaconsultancy.com">info@tarantaconsultancy.com</a><br>
+            <a href="mailto:careers@tarantaconsultancy.com" style="color:var(--text2)">careers@tarantaconsultancy.com</a>
+          </div>
+        </div>
+
+        <!-- ── Resume Upload Box ── -->
+      </div>
+
+      <!-- ── Contact Form ── -->
+      <div class="contact-form-wrap reveal" style="transition-delay:0.2s">
+        <div class="form-title">Send Us a Message</div>
+        <div class="form-sub">Drop us a line, and one of our expert navigators will get back to you within 24 hours.</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact-name">Full Name</label>
+            <input type="text" id="contact-name" placeholder="Your full name" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email Address</label>
+            <input type="email" id="contact-email" placeholder="your@email.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contact-phone">Phone Number</label>
+          <input type="tel" id="contact-phone" placeholder="+91 00000-00000" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="contact-type">I am looking for</label>
+          <select id="contact-type" required>
+            <option value="" disabled selected>Select an option</option>
+            <option value="Hiring Talent (Permanent / Executive Search)">Hiring Talent (Permanent / Executive Search)</option>
+            <option value="Bulk / Fresher Hiring (&lt;10 Days)">Bulk / Fresher Hiring (&lt;10 Days)</option>
+            <option value="Finding a Job (Candidate)">Finding a Job (Candidate)</option>
+            <option value="General Inquiry">General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="contact-message">Your Message</label>
+          <textarea id="contact-message" placeholder="Tell us about your needs..." required></textarea>
+        </div>
+        <button class="btn-primary" id="contact-submit-btn" style="width:100%;justify-content:center;padding:1rem;" onclick="handleSubmit(this)">Send Message</button>
+        <div id="form-error"   class="form-error-msg"   style="display:none;margin-top:0.8rem;"></div>
+        <div id="form-success" class="form-success-msg" style="display:none;margin-top:1rem;">
+          ✓ Message sent! We'll get back to you within 24 hours.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="nav-logo">Taranta<span>.</span></span>
+          <p>Navigating talent. Delivering excellence. Your guiding force in premium recruitment.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('about')">About Us</a></li>
+            <li><a onclick="showPage('services')">Services</a></li>
+            <li><a onclick="showPage('contact')">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Taranta consultancy. All rights reserved.</div>
+        
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── PAGE ROUTING ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(initReveal, 100);
+}
+
+// ── THEME ──
+const toggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+let dark = false;
+toggle.addEventListener('click', () => {
+  dark = !dark;
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+});
+
+// ── MOBILE MENU ──
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => {
+  mob.classList.toggle('open');
+  mob.style.display = mob.classList.contains('open') ? 'flex' : 'none';
+});
+function closeMobile() {
+  mob.classList.remove('open');
+  mob.style.display = 'none';
+}
+
+// ── SCROLL PROGRESS ──
+const progressBar = document.getElementById('progress');
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const max = document.body.scrollHeight - window.innerHeight;
+  progressBar.style.width = (scrolled / max * 100) + '%';
+  navbar.classList.toggle('scrolled', scrolled > 20);
+}, { passive: true });
+
+// ── REVEAL ON SCROLL ──
+function initReveal() {
+  const els = document.querySelectorAll('.page.active .reveal, .page.active .reveal-left, .page.active .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => observer.observe(el));
+}
+initReveal();
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+    initFloatingCanvas();
+  }, 1800);
+});
+
+// ── FLOATING CANVAS ANIMATION ──
+function initFloatingCanvas() {
+  const canvas = document.getElementById('floatCanvas');
+  if (!canvas) return;
+  const container = document.getElementById('heroCanvas');
+  canvas.width = container.offsetWidth;
+  canvas.height = container.offsetHeight;
+  const ctx = canvas.getContext('2d');
+  const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const nodes = [];
+  const N = 18;
+  for (let i = 0; i < N; i++) {
+    nodes.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 3 + 1.5,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      phase: Math.random() * Math.PI * 2,
+    });
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const gold = isDark() ? '#D4A855' : '#C49A4A';
+    const goldAlpha = isDark() ? 0.5 : 0.4;
+    const lineAlpha = isDark() ? 0.12 : 0.1;
+
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+      if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+      const pulse = Math.sin(t * 0.001 + n.phase) * 0.5 + 1;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = gold.replace(')', `,${goldAlpha})`).replace('rgb', 'rgba').replace('#', 'rgba(').replace(')', '').replace('rgba(', 'rgba(').replace('rgba(C49A4A', 'rgba(196,154,74').replace('rgba(D4A855', 'rgba(212,168,85') + `,${goldAlpha})`;
+      // simplified fill
+      ctx.globalAlpha = goldAlpha;
+      ctx.fillStyle = gold;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.globalAlpha = lineAlpha * (1 - dist / 120);
+          ctx.strokeStyle = gold;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+</script>
+<script src="js/main.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

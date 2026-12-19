@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Dashboard — Taranta consultancy</title>
+<meta name="description" content="Taranta consultancy employee portal and attendance dashboard.">
+<meta name="robots" content="noindex, nofollow"><!-- hide from search engines -->
+
+<!-- Fonts (same as main site) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="/favicon.ico">
+
+<style>
+
+:root {
+  --bg:           #FAF8F4;
+  --bg2:          #F3F0EA;
+  --bg3:          #EDE8DE;
+  --surface:      #FFFFFF;
+  --surface2:     rgba(255,255,255,0.7);
+  --text:         #1A1612;
+  --text2:        #5A5248;
+  --text3:        #8A8076;
+  --gold:         #C49A4A;
+  --gold2:        #E8C87A;
+  --gold-light:   rgba(196,154,74,0.10);
+  --gold-mid:     rgba(196,154,74,0.22);
+  --border:       rgba(196,154,74,0.20);
+  --border2:      rgba(26,22,18,0.08);
+  --shadow:       rgba(26,22,18,0.08);
+  --shadow2:      rgba(26,22,18,0.18);
+  --success:      #2d9c5b;
+  --danger:       #c94040;
+  --ease:         cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-theme="dark"] {
+  --bg:           #141210;
+  --bg2:          #1C1A17;
+  --bg3:          #242118;
+  --surface:      rgba(30,28,24,0.95);
+  --surface2:     rgba(30,28,24,0.7);
+  --text:         #F5F0E8;
+  --text2:        #B8AFA0;
+  --text3:        #7A7268;
+  --gold:         #D4A855;
+  --gold2:        #EDD080;
+  --gold-light:   rgba(212,168,85,0.1);
+  --gold-mid:     rgba(212,168,85,0.18);
+  --border:       rgba(212,168,85,0.2);
+  --border2:      rgba(255,255,255,0.06);
+  --shadow:       rgba(0,0,0,0.3);
+  --shadow2:      rgba(0,0,0,0.55);
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* ── GUARD SCREEN (shown while JS validates session) ── */
+#guard-screen {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+#guard-screen.fade-out { opacity: 0; pointer-events: none; }
+.guard-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+.guard-logo span { color: var(--gold); }
+.guard-spinner {
+  width: 28px; height: 28px;
+  border: 2px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ══ HEADER / NAV ═════════════════════════════════════════ */
+.dash-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,248,244,0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border2);
+  padding: 0 2rem;
+  display: flex; align-items: center;
+  height: 64px;
+  transition: background 0.4s ease;
+}
+[data-theme="dark"] .dash-header { background: rgba(20,18,16,0.96); }
+
+.dash-header-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem; font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--text);
+  text-decoration: none;
+}
+.dash-header-logo span { color: var(--gold); }
+
+.dash-header-badge {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-mid);
+  padding: 0.2rem 0.7rem;
+  border-radius: 50px;
+  margin-left: 1rem;
+}
+
+.dash-header-right {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+
+/* theme toggle */
+.dash-theme-btn {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dash-theme-btn:hover { border-color: var(--gold); box-shadow: 0 0 10px var(--gold-light); }
+
+/* logout */
+.dash-logout-btn {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+  color: #1A1612;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(196,154,74,0.3);
+  transition: all 0.22s var(--ease);
+}
+.dash-logout-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(196,154,74,0.42);
+}
+.dash-logout-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ══ MAIN LAYOUT ══════════════════════════════════════════ */
+.dash-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* page header */
+.dash-page-header {
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.6s var(--ease) both;
+}
+.dash-page-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.dash-page-label::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--gold);
+}
+.dash-page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+}
+.dash-page-title em { font-style: italic; color: var(--gold); }
+.dash-page-sub {
+  color: var(--text2); font-size: 0.9rem; margin-top: 0.4rem;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══ STAT CARDS ═══════════════════════════════════════════ */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 12px var(--shadow);
+  animation: fadeUp 0.6s var(--ease) both;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px var(--shadow2);
+}
+/* 3-D top accent */
+.stat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2), transparent);
+  opacity: 0.7;
+}
+.stat-card-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 0.6rem;
+}
+.stat-card-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 400;
+  color: var(--text);
+  line-height: 1;
+}
+.stat-card-value span { color: var(--gold); font-size: 1.1rem; }
+
+/* ══ PANELS ═══════════════════════════════════════════════ */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 720px) {
+  .dash-grid { grid-template-columns: 1fr; }
+}
+
+.dash-panel {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 1.8rem;
+  box-shadow: 0 2px 14px var(--shadow);
+  animation: fadeUp 0.65s var(--ease) both;
+}
+.dash-panel:nth-child(2) { animation-delay: 0.08s; }
+
+.panel-title {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.panel-title::before {
+  content: '';
+  width: 14px; height: 1px; background: var(--gold); flex-shrink: 0;
+}
+
+/* session info rows */
+.info-row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border2);
+  font-size: 0.88rem;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { color: var(--text2); flex-shrink: 0; }
+.info-value { color: var(--text); font-weight: 500; text-align: right; word-break: break-all; }
+.info-value.gold { color: var(--gold); }
+
+/* clock display */
+.live-clock {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+.live-date {
+  font-size: 0.82rem; color: var(--text2);
+}
+
+/* ══ ATTENDANCE TABLE ═════════════════════════════════════ */
+.attend-panel {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 1.8rem;
+  box-shadow: 0 2px 14px var(--shadow);
+  animation: fadeUp 0.7s 0.12s var(--ease) both;
+  margin-bottom: 1.4rem;
+}
+
+.attend-toolbar {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem;
+  flex-wrap: wrap;
+}
+.attend-title {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.attend-title::before { content: ''; width: 14px; height: 1px; background: var(--gold); }
+
+.attend-toolbar-right { margin-left: auto; display: flex; gap: 0.6rem; }
+
+.btn-sm {
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.78rem; font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+}
+.btn-sm-outline {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+}
+.btn-sm-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-sm-danger {
+  border: 1px solid rgba(201,64,64,0.3);
+  background: rgba(201,64,64,0.06);
+  color: var(--danger);
+}
+.btn-sm-danger:hover { background: rgba(201,64,64,0.12); }
+
+.table-wrap { overflow-x: auto; }
+
+.attend-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.attend-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 0.5rem 0.8rem;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.attend-table td {
+  padding: 0.8rem;
+  border-bottom: 1px solid var(--border2);
+  color: var(--text);
+  vertical-align: middle;
+}
+.attend-table tr:last-child td { border-bottom: none; }
+.attend-table tr:hover td { background: var(--gold-light); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 50px; font-size: 0.73rem; font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.badge-in {
+  background: rgba(45,156,91,0.12);
+  color: var(--success);
+  border: 1px solid rgba(45,156,91,0.25);
+}
+.badge-out {
+  background: rgba(201,64,64,0.1);
+  color: var(--danger);
+  border: 1px solid rgba(201,64,64,0.2);
+}
+.badge-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+}
+
+.table-empty {
+  text-align: center; padding: 3rem 1rem;
+  color: var(--text3); font-size: 0.9rem;
+}
+
+/* ══ CONFIRM LOGOUT DIALOG ════════════════════════════════ */
+#logout-confirm-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(10,8,6,0.65);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#logout-confirm-overlay.show { opacity: 1; pointer-events: all; }
+.confirm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem 2rem 1.6rem;
+  max-width: 360px; width: 100%;
+  box-shadow: 0 8px 40px var(--shadow2);
+  transform: scale(0.92); opacity: 0;
+  transition: transform 0.35s var(--ease), opacity 0.35s ease;
+}
+#logout-confirm-overlay.show .confirm-card { transform: scale(1); opacity: 1; }
+.confirm-icon {
+  font-size: 2rem; text-align: center; margin-bottom: 0.8rem;
+}
+.confirm-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 400;
+  text-align: center; margin-bottom: 0.5rem; color: var(--text);
+}
+.confirm-sub {
+  font-size: 0.84rem; color: var(--text2); text-align: center;
+  margin-bottom: 1.5rem; line-height: 1.5;
+}
+.confirm-actions { display: flex; gap: 0.7rem; }
+.confirm-cancel {
+  flex: 1; padding: 0.75rem;
+  border: 1px solid var(--border2); border-radius: 8px;
+  background: transparent; color: var(--text2);
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  cursor: pointer; transition: all 0.2s ease;
+}
+.confirm-cancel:hover { border-color: var(--border); color: var(--text); }
+.confirm-logout {
+  flex: 1; padding: 0.75rem;
+  border: none; border-radius: 8px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #1A1612;
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(196,154,74,0.3);
+  transition: all 0.2s ease;
+}
+.confirm-logout:hover { box-shadow: 0 5px 16px rgba(196,154,74,0.45); }
+
+/* ══ RESPONSIVE ═══════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .dash-main { padding: 1.6rem 1rem 3rem; }
+  .dash-header { padding: 0 1rem; }
+  .dash-header-badge { display: none; }
+  .stat-card-value { font-size: 1.8rem; }
+  .dash-panel { padding: 1.3rem; }
+  .attend-panel { padding: 1.3rem; }
+}
+
+/* ══ LOGOUT TOAST ═════════════════════════════════════════ */
+#logout-toast {
+  position: fixed; top: 1.4rem; left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  z-index: 10001;
+  background: #1C1A17; color: #F5F0E8;
+  border: 1px solid rgba(201,64,64,0.3);
+  border-radius: 12px; padding: 0.9rem 1.4rem;
+  font-size: 0.85rem; display: flex; align-items: center; gap: 0.7rem;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+  transition: transform 0.5s var(--ease), opacity 0.4s ease;
+  opacity: 0; pointer-events: none;
+}
+#logout-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ══ GUARD SCREEN — shows while JS checks session ══════ -->
+<div id="guard-screen">
+  <div class="guard-logo">Taranta<span>.</span></div>
+  <div class="guard-spinner"></div>
+</div>
+
+<!-- ══ LOGOUT CONFIRM DIALOG ═════════════════════════════ -->
+<div id="logout-confirm-overlay">
+  <div class="confirm-card">
+    <div class="confirm-icon">🔒</div>
+    <div class="confirm-title">Clock Out?</div>
+    <p class="confirm-sub">This will record your clock-out time and return you to the main site.</p>
+    <div class="confirm-actions">
+      <button class="confirm-cancel" onclick="closeLogoutConfirm()">Stay Logged In</button>
+      <button class="confirm-logout" onclick="confirmLogout()">Clock Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LOGOUT TOAST ═══════════════════════════════════════ -->
+<div id="logout-toast">
+  <span>🔒</span>
+  <span id="logout-toast-msg">You have been clocked out.</span>
+</div>
+
+<!-- ══ HEADER ═════════════════════════════════════════════ -->
+<header class="dash-header" id="dash-header">
+  <a href="/" class="dash-header-logo">Taranta<span>.</span></a>
+  <span class="dash-header-badge">Employee Portal</span>
+
+  <div class="dash-header-right">
+    <button class="dash-theme-btn" id="theme-toggle" title="Toggle theme">🌙</button>
+    <button class="dash-logout-btn" onclick="showLogoutConfirm()">
+      <svg viewBox="0 0 24 24">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Clock Out
+    </button>
+  </div>
+</header>
+
+<!-- ══ MAIN CONTENT ═══════════════════════════════════════ -->
+<main class="dash-main">
+
+  <!-- Page header -->
+  <div class="dash-page-header">
+    <div class="dash-page-label">Employee Dashboard</div>
+    <h1 class="dash-page-title">Welcome back, <em id="dash-emp-name">—</em></h1>
+    <p class="dash-page-sub" id="dash-session-greeting">Loading session…</p>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="dash-stats">
+    <div class="stat-card" style="animation-delay:0s">
+      <div class="stat-card-label">Total Clock-Ins</div>
+      <div class="stat-card-value" id="stat-total-in">—</div>
+    </div>
+    <div class="stat-card" style="animation-delay:0.07s">
+      <div class="stat-card-label">Total Clock-Outs</div>
+      <div class="stat-card-value" id="stat-total-out">—</div>
+    </div>
+    <div class="stat-card" style="animation-delay:0.14s">
+      <div class="stat-card-label">Sessions Logged</div>
+      <div class="stat-card-value" id="stat-sessions">—</div>
+    </div>
+    <div class="stat-card" style="animation-delay:0.21s">
+      <div class="stat-card-label">Current Status</div>
+      <div class="stat-card-value" id="stat-status" style="font-size:1rem;margin-top:0.3rem;">—</div>
+    </div>
+  </div>
+
+  <!-- Two-column info grid -->
+  <div class="dash-grid">
+
+    <!-- Session info -->
+    <div class="dash-panel">
+      <div class="panel-title">Current Session</div>
+      <div class="info-row">
+        <span class="info-label">Employee ID</span>
+        <span class="info-value gold" id="sess-emp-id">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Clocked In</span>
+        <span class="info-value" id="sess-login-time">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Session Token</span>
+        <span class="info-value" id="sess-token" style="font-size:0.78rem;font-family:monospace;opacity:0.6;">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Duration</span>
+        <span class="info-value" id="sess-duration">—</span>
+      </div>
+    </div>
+
+    <!-- Live clock -->
+    <div class="dash-panel" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="panel-title">Live Time</div>
+      <div class="live-clock" id="live-clock">--:--:--</div>
+      <div class="live-date" id="live-date">Loading…</div>
+    </div>
+
+  </div>
+
+  <!-- Attendance log table -->
+  <div class="attend-panel">
+    <div class="attend-toolbar">
+      <div class="attend-title">Attendance Log</div>
+      <div class="attend-toolbar-right">
+        <button class="btn-sm btn-sm-outline" onclick="exportLog()">
+          ↓ Export CSV
+        </button>
+        <button class="btn-sm btn-sm-danger" onclick="clearLog()">
+          ✕ Clear Log
+        </button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="attend-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Type</th>
+            <th>Employee ID</th>
+            <th>Date & Time</th>
+            <th>Session ID</th>
+          </tr>
+        </thead>
+        <tbody id="attend-tbody">
+          <tr><td colspan="5" class="table-empty">Loading attendance records…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
